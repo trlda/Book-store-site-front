@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Add Book</title>
+</head>
+<body>
+    <h1>Add new book</h1>
+    <form id="login-form">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="publisher">Publisher:</label><br>
+        <input type="text" id="publisher" name="publisher" required><br><br>
+
+        <label for="genre">Genre:</label><br>
+        <input type="text" id="genre" name="genre" required><br><br>
+
+        <label for="author">Author:</label><br>
+        <input type="text" id="author" name="author" required><br><br>
+
+        <button type="submit">Add</button>
+    </form>
+
+    <p id="new_book"></p>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const publisher = document.getElementById('publisher').value;
+            const genre = document.getElementById('genre').value;
+            const author = document.getElementById('author').value;
+            const statusElement = document.getElementById('new_book');
+
+            const response = await fetch('http://127.0.0.1:8000/books/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: name,
+                    publisher: publisher,
+                    genre: genre,
+                    author:author
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                window.location.href = 'books_list.html';
+            }
+        });
+    </script>
+</body>
+</html>
