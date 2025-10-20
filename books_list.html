@@ -14,15 +14,12 @@
     </div>
 
     <script>
-        // Cache for lookup data
         let authors = {};
         let publishers = {};
         let genres = {};
 
-        // Fetch lookup data first
         async function fetchLookupData() {
             try {
-                // Fetch authors
                 const authorsResponse = await fetch('http://127.0.0.1:8000/authors/');
                 if (!authorsResponse.ok) throw new Error('Failed to fetch authors');
                 const authorsData = await authorsResponse.json();
@@ -30,7 +27,6 @@
                     authors[author.id] = author.name;
                 });
 
-                // Fetch publishers
                 const publishersResponse = await fetch('http://127.0.0.1:8000/publishers/');
                 if (!publishersResponse.ok) throw new Error('Failed to fetch publishers');
                 const publishersData = await publishersResponse.json();
@@ -38,7 +34,6 @@
                     publishers[publisher.id] = publisher.name;
                 });
 
-                // Fetch genres
                 const genresResponse = await fetch('http://127.0.0.1:8000/genres/');
                 if (!genresResponse.ok) throw new Error('Failed to fetch genres');
                 const genresData = await genresResponse.json();
@@ -53,7 +48,6 @@
             }
         }
 
-        // Get display name with fallback
         function getDisplayName(id, lookup, fallback = 'Unknown') {
             return lookup[id] || fallback;
         }
@@ -63,13 +57,11 @@
             list.innerHTML = '<p class="loading">Loading books...</p>';
 
             try {
-                // First fetch the lookup data
                 const lookupSuccess = await fetchLookupData();
                 if (!lookupSuccess) {
                     throw new Error('Failed to load book metadata');
                 }
 
-                // Then fetch the books
                 const response = await fetch('http://127.0.0.1:8000/books/');
                 if (!response.ok) throw new Error('Network response was not ok');
 
@@ -86,11 +78,11 @@
                     bookDiv.className = 'book';
                     bookDiv.innerHTML = `
                         <h3>${book.name}</h3>
-                        <p><strong>Author:</strong> ${getDisplayName(book.author, authors)}</p>
-                        <p><strong>Publisher:</strong> ${getDisplayName(book.publisher, publishers)}</p>
-                        <p><strong>Genre:</strong> ${getDisplayName(book.genre, genres)}</p>
-                        <p><strong>Rating:</strong> ⭐ ${book.rating}</p>
-                        <p><strong>Price:</strong> ₴ ${book.price}</p>
+                        <p>Author: ${getDisplayName(book.author, authors)}</p>
+                        <p>Publisher: ${getDisplayName(book.publisher, publishers)}</p>
+                        <p>Genre: ${getDisplayName(book.genre, genres)}</p>
+                        <p>Rating: ⭐ ${book.rating}</p>
+                        <p>Price: ₴ ${book.price}</p>
                     `;
                     list.appendChild(bookDiv);
                 });
@@ -99,6 +91,14 @@
             }
         }
     </script>
+
+    <footer>
+        <div class="container">
+            <a href="main_page.html">
+                <button>Go to Main Page</button>
+            </a>
+        </div>
+    </footer>
 
 </body>
 </html>
